@@ -2,9 +2,8 @@ name: Keep Supabase Alive
 
 on:
   schedule:
-    # Runs every 3 days at 08:00 UTC
     - cron: '0 8 */3 * *'
-  workflow_dispatch: # Lets you test it manually right now
+  workflow_dispatch:
 
 jobs:
   ping:
@@ -12,6 +11,6 @@ jobs:
     steps:
       - name: Ping Supabase REST API
         run: |
-          curl -f -s -o /dev/null \
+          curl -f -s -S -i \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            "${{ secrets.SUPABASE_URL }}/rest/v1/your_table_name?select=*&limit=1"
+            "${{ secrets.SUPABASE_URL }}/rest/v1/YOUR_ACTUAL_TABLE_NAME?select=*&limit=1"
